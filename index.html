@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYPE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#081525;
+ color:white;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ background:#102b48;
+ padding:22px;
+ text-align:center;
+ border-bottom:1px solid #244767;
+}
+.logo{font-size:35px;font-weight:bold;color:#49baff}
+.logo span{color:white}
+main{max-width:440px;margin:35px auto;padding:18px}
+.card{
+ background:#10243a;
+ padding:25px;
+ border-radius:18px;
+ border:1px solid #234461;
+}
+h2{text-align:center}
+input{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ border:1px solid #34516d;
+ border-radius:10px;
+ background:#081a2c;
+ color:white;
+ font-size:15px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:12px;
+ border:0;
+ border-radius:10px;
+ background:#28aaff;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+}
+.secondary{background:#203c58}
+.hidden{display:none}
+.welcome{text-align:center;padding:20px}
+.chat{
+ background:#142f49;
+ padding:16px;
+ border-radius:12px;
+ margin:12px 0;
+}
+.small{color:#a9c5dc;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">VY<span>PE</span></div>
+ <div class="small">پیام‌رسان اجتماعی VYPE</div>
+</header>
+
+<main>
+ <section id="login" class="card">
+  <h2>خوش آمدی 💙</h2>
+  <p class="small">برای ورود به VYPE اطلاعاتت را وارد کن</p>
+  <input id="username" placeholder="نام کاربری">
+  <input id="password" type="password" placeholder="رمز عبور">
+  <button onclick="enterApp()">ورود</button>
+  <button class="secondary" onclick="showRegister()">ساخت حساب آزمایشی</button>
+ </section>
+
+ <section id="register" class="card hidden">
+  <h2>ثبت‌نام در VYPE</h2>
+  <input id="newname" placeholder="نام نمایشی">
+  <input id="newuser" placeholder="نام کاربری">
+  <input id="newpass" type="password" placeholder="رمز عبور">
+  <button onclick="register()">ثبت‌نام</button>
+  <button class="secondary" onclick="showLogin()">بازگشت</button>
+ </section>
+
+ <section id="home" class="hidden">
+  <div class="card welcome">
+   <h2>به VYPE خوش آمدی!</h2>
+   <p id="hello"></p>
+   <p>🪙 موجودی V-Coin: 0</p>
+  </div>
+  <h3>بخش‌های برنامه</h3>
+  <div class="chat">💬 پیام‌های خصوصی</div>
+  <div class="chat">👥 گروه‌ها</div>
+  <div class="chat">📢 کانال‌ها</div>
+  <div class="chat">⭐ اشتراک VIP رایگان</div>
+  <div class="chat">🎨 تنظیمات و تم برنامه</div>
+  <button class="secondary" onclick="logout()">خروج از حساب</button>
+ </section>
+</main>
+
+<script>
+function hideAll(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('register').classList.add('hidden');
+ document.getElementById('home').classList.add('hidden');
+}
+function showRegister(){
+ hideAll();
+ document.getElementById('register').classList.remove('hidden');
+}
+function showLogin(){
+ hideAll();
+ document.getElementById('login').classList.remove('hidden');
+}
+function register(){
+ let name=document.getElementById('newname').value.trim();
+ let user=document.getElementById('newuser').value.trim();
+ let pass=document.getElementById('newpass').value;
+ if(!name!user!pass){
+  alert('همه قسمت‌ها را پر کن');
+  return;
+ }
+ localStorage.setItem('vype_user',user);
+ localStorage.setItem('vype_name',name);
+ localStorage.setItem('vype_pass',pass);
+ alert('حساب آزمایشی ساخته شد');
+ showLogin();
+}
+function enterApp(){
+ let user=document.getElementById('username').value;
+ let pass=document.getElementById('password').value;
+ if(user===localStorage.getItem('vype_user') &&
+ pass===localStorage.getItem('vype_pass')){
+  hideAll();
+  document.getElementById('home').classList.remove('hidden');
+  document.getElementById('hello').innerText=
+  'سلام '+localStorage.getItem('vype_name')+' عزیز!';
+ }else{
+  alert('اطلاعات ورود صحیح نیست یا هنوز ثبت‌نام نکرده‌ای');
+ }
+}
+function logout(){showLogin();}
+</script>
+
+</body>
+</html>
