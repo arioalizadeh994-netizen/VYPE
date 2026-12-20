@@ -1,151 +1,195 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VYPE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEPI VIP</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#081525;
- color:white;
- font-family:Tahoma,Arial,sans-serif;
-}
-header{
- background:#102b48;
- padding:22px;
- text-align:center;
- border-bottom:1px solid #244767;
-}
-.logo{font-size:35px;font-weight:bold;color:#49baff}
-.logo span{color:white}
-main{max-width:440px;margin:35px auto;padding:18px}
-.card{
- background:#10243a;
- padding:25px;
- border-radius:18px;
- border:1px solid #234461;
-}
-h2{text-align:center}
-input{
- width:100%;
- padding:15px;
- margin:9px 0;
- border:1px solid #34516d;
- border-radius:10px;
- background:#081a2c;
- color:white;
- font-size:15px;
-}
-button{
- width:100%;
- padding:15px;
- margin-top:12px;
- border:0;
- border-radius:10px;
- background:#28aaff;
- color:white;
- font-size:16px;
- font-weight:bold;
-}
-.secondary{background:#203c58}
-.hidden{display:none}
-.welcome{text-align:center;padding:20px}
-.chat{
- background:#142f49;
- padding:16px;
- border-radius:12px;
- margin:12px 0;
-}
-.small{color:#a9c5dc;font-size:13px;text-align:center}
+body{margin:0;background:#090914;color:white;font-family:Tahoma}
+header{text-align:center;padding:22px;background:#171329;border-bottom:2px solid #a855f7}
+h1{color:#c084fc}
+nav{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:12px}
+button{border:0;border-radius:10px;padding:12px;background:#842be8;color:white;cursor:pointer}
+input{padding:13px;width:100%;margin:8px 0;background:#171329;color:white;border:1px solid #8050a9;border-radius:9px}
+section{display:none;padding:15px;max-width:650px;margin:auto}
+section.active{display:block}
+.card{background:#19162b;padding:17px;border-radius:14px;margin:12px 0}
+.message{background:#29213e;padding:12px;border-radius:10px;margin:8px 0}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">VY<span>PE</span></div>
- <div class="small">پیام‌رسان اجتماعی VYPE</div>
+<h1>VEPI VIP</h1>
+<p>دنیای ارتباطات</p>
 </header>
 
-<main>
- <section id="login" class="card">
-  <h2>خوش آمدی 💙</h2>
-  <p class="small">برای ورود به VYPE اطلاعاتت را وارد کن</p>
-  <input id="username" placeholder="نام کاربری">
-  <input id="password" type="password" placeholder="رمز عبور">
-  <button onclick="enterApp()">ورود</button>
-  <button class="secondary" onclick="showRegister()">ساخت حساب آزمایشی</button>
- </section>
+<section id="login" class="active">
+<div class="card">
+<h2>ورود و ثبت‌نام</h2>
+<input id="username" placeholder="آیدی دلخواه">
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()">ورود / ثبت‌نام</button>
+</div>
+</section>
 
- <section id="register" class="card hidden">
-  <h2>ثبت‌نام در VYPE</h2>
-  <input id="newname" placeholder="نام نمایشی">
-  <input id="newuser" placeholder="نام کاربری">
-  <input id="newpass" type="password" placeholder="رمز عبور">
-  <button onclick="register()">ثبت‌نام</button>
-  <button class="secondary" onclick="showLogin()">بازگشت</button>
- </section>
+<nav id="menu" style="display:none">
+<button onclick="page('home')">خانه</button>
+<button onclick="page('search')">جستجوی آیدی</button>
+<button onclick="page('chat')">پیام‌ها</button>
+<button onclick="page('vip')">VIP</button>
+<button onclick="logout()">خروج</button>
+</nav>
 
- <section id="home" class="hidden">
-  <div class="card welcome">
-   <h2>به VYPE خوش آمدی!</h2>
-   <p id="hello"></p>
-   <p>🪙 موجودی V-Coin: 0</p>
-  </div>
-  <h3>بخش‌های برنامه</h3>
-  <div class="chat">💬 پیام‌های خصوصی</div>
-  <div class="chat">👥 گروه‌ها</div>
-  <div class="chat">📢 کانال‌ها</div>
-  <div class="chat">⭐ اشتراک VIP رایگان</div>
-  <div class="chat">🎨 تنظیمات و تم برنامه</div>
-  <button class="secondary" onclick="logout()">خروج از حساب</button>
- </section>
-</main>
+<section id="home">
+<div class="card">
+<h2>خوش آمدی به VEPI</h2>
+<p id="profile"></p>
+<p>موجودی: <span id="coins">0</span> V-Coin</p>
+</div>
+</section>
+
+<section id="search">
+<div class="card">
+<h2>پیدا کردن کاربران</h2>
+<input id="searchID" placeholder="آیدی شخص را وارد کن">
+<button onclick="findUser()">جستجو</button>
+<div id="results"></div>
+</div>
+</section>
+
+<section id="chat">
+<div class="card">
+<h2>پیام‌ها</h2>
+<div id="chatTitle">یک کاربر پیدا کن.</div>
+<div id="messages"></div>
+<input id="message" placeholder="پیامت را بنویس">
+<button onclick="sendMessage()">ارسال</button>
+</div>
+</section>
+
+<section id="vip">
+<div class="card">
+<h2>VEPI VIP</h2>
+<p>فعال‌سازی VIP: 100 سکه</p>
+<button onclick="buyVIP()">خرید VIP</button>
+<p id="vipStatus"></p>
+</div>
+</section>
 
 <script>
-function hideAll(){
- document.getElementById('login').classList.add('hidden');
- document.getElementById('register').classList.add('hidden');
- document.getElementById('home').classList.add('hidden');
-}
-function showRegister(){
- hideAll();
- document.getElementById('register').classList.remove('hidden');
-}
-function showLogin(){
- hideAll();
- document.getElementById('login').classList.remove('hidden');
-}
-function register(){
- let name=document.getElementById('newname').value.trim();
- let user=document.getElementById('newuser').value.trim();
- let pass=document.getElementById('newpass').value;
- if(!name!user!pass){
-  alert('همه قسمت‌ها را پر کن');
-  return;
- }
- localStorage.setItem('vype_user',user);
- localStorage.setItem('vype_name',name);
- localStorage.setItem('vype_pass',pass);
- alert('حساب آزمایشی ساخته شد');
- showLogin();
-}
-function enterApp(){
- let user=document.getElementById('username').value;
- let pass=document.getElementById('password').value;
- if(user===localStorage.getItem('vype_user') &&
- pass===localStorage.getItem('vype_pass')){
-  hideAll();
-  document.getElementById('home').classList.remove('hidden');
-  document.getElementById('hello').innerText=
-  'سلام '+localStorage.getItem('vype_name')+' عزیز!';
- }else{
-  alert('اطلاعات ورود صحیح نیست یا هنوز ثبت‌نام نکرده‌ای');
- }
-}
-function logout(){showLogin();}
-</script>
+const KEY="vepi_demo_users";
+let current=null;
+let target=null;
 
+function users(){
+return JSON.parse(localStorage.getItem(KEY)||"{}");
+}
+function save(data){
+localStorage.setItem(KEY,JSON.stringify(data));
+}
+function login(){
+let id=document.getElementById("username").value.trim();
+let pass=document.getElementById("password").value;
+if(!/^[a-zA-Z0-9_]{3,20}$/.test(id)){
+alert("آیدی باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد");
+return;
+}
+if(pass.length<6){alert("رمز حداقل ۶ کاراکتر باشد");return;}
+let db=users();
+if(db[id]){
+if(db[id].password!==pass){alert("رمز اشتباه است");return;}
+}else{
+db[id]={password:pass,coins:0,vip:false};
+save(db);
+}
+current=id;
+document.getElementById("login").classList.remove("active");
+document.getElementById("menu").style.display="flex";
+page("home");
+}
+function page(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+refresh();
+}
+function refresh(){
+let db=users();
+if(!current||!db[current])return;
+document.getElementById("profile").textContent="آیدی شما: @"+current;
+document.getElementById("coins").textContent=db[current].coins;
+document.getElementById("vipStatus").textContent=db[current].vip?"VIP فعال است":"VIP غیرفعال است";
+}
+function findUser(){
+let id=document.getElementById("searchID").value.trim();
+let db=users();
+let result=document.getElementById("results");
+if(db[id]&&id!==current){
+result.innerHTML="";
+let box=document.createElement("div");
+box.className="message";
+box.textContent="@"+id;
+let btn=document.createElement("button");
+btn.textContent="ارسال پیام";
+btn.onclick=()=>openChat(id);
+box.appendChild(btn);
+result.appendChild(box);
+}else{
+result.textContent="کاربری با این آیدی پیدا نشد.";
+}
+}
+function openChat(id){
+target=id;
+document.getElementById("chatTitle").textContent="گفتگو با @"+id;
+page("chat");
+}
+function sendMessage(){
+if(!target){alert("اول یک کاربر پیدا کن");return;}
+let text=document.getElementById("message").value.trim();
+if(!text)return;
+let key="vepi_chat_"+[current,target].sort().join("_");
+let chats=JSON.parse(localStorage.getItem(key)||"[]");
+chats.push({from:current,text:text});
+localStorage.setItem(key,JSON.stringify(chats));
+document.getElementById("message").value="";
+renderMessages();
+}
+function renderMessages(){
+if(!target)return;
+let key="vepi_chat_"+[current,target].sort().join("_");
+let chats=JSON.parse(localStorage.getItem(key)||"[]");
+let box=document.getElementById("messages");
+box.innerHTML="";
+chats.forEach(m=>{
+let div=document.createElement("div");
+div.className="message";
+div.textContent="@"+m.from+": "+m.text;
+box.appendChild(div);
+});
+}
+function buyVIP(){
+let db=users();
+if(db[current].vip){alert("VIP فعال است");return;}
+if(db[current].coins<100){alert("سکه کافی نیست");return;}
+db[current].coins-=100;
+db[current].vip=true;
+save(db);
+refresh();
+alert("VIP فعال شد");
+}
+function logout(){
+current=null;target=null;
+document.getElementById("menu").style.display="none";
+page("login");
+}
+const oldPage=page;
+function page(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+refresh();
+if(id==="chat")renderMessages();
+}
+</script>
 </body>
 </html>
